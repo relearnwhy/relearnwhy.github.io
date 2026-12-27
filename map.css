@@ -31,6 +31,14 @@
 .unit { display: grid; gap: 0.6rem; }
 .unit h3 { font-size: 1.25rem; }
 .learn { color: var(--muted); }
+.fold { display: block; }
+.fold summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary > h3, .fold summary > .learn { grid-column: 1 / -1; }
+.fold-n { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.fold-n::after { content: " +"; color: var(--amber); font-weight: 700; font-size: 1.1rem; }
+.fold[open] .fold-n::after { content: " \2212"; }
+.fold ol { margin-top: 0.8rem; }
 .unit ol { counter-reset: lesson; }
 .unit li { counter-increment: lesson; border-top: 1px solid var(--line); }
 .unit li > * { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.55rem 0.5rem; }

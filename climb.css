@@ -1,0 +1,109 @@
+/* A climb page: the ruler turned into a climb on the left (level 1 at the bottom), the story on the right.
+   Tokens and shared parts are in styles.css. */
+html { scroll-behavior: smooth; }
+.climb { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 1040px; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) 3rem; }
+
+.rail { position: sticky; top: 1rem; align-self: start; display: grid; gap: 0.75rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 2px; }
+.marks { display: flex; flex-direction: column-reverse; }
+.marks li { position: relative; }
+.marks li + li::after { /* the scale between a mark and the one below it */
+  content: ""; position: absolute; left: 21px; bottom: -10px; width: 8px; height: 20px;
+  background: repeating-linear-gradient(to top, var(--line-strong) 0 2px, transparent 2px 9px); }
+.marks a { display: flex; align-items: center; gap: 0.65rem; min-height: 60px; padding: 0 0.5rem; border-radius: var(--r-s); text-decoration: none; color: var(--muted); }
+.marks a:hover { background: var(--surface); color: var(--ink); }
+.marks a[aria-current] { background: var(--surface); color: var(--ink); }
+.mark { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-weight: 700; font-variant-numeric: tabular-nums; }
+.marks a.is-below .mark { background: var(--surface-2); border-color: var(--amber); color: var(--amber); }
+.marks a[aria-current] .mark { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); box-shadow: 0 0 0 4px rgba(255, 178, 36, 0.18); }
+.rail-text { display: grid; line-height: 1.3; }
+.rail-stage { font-weight: 700; font-size: 0.95rem; }
+.rail-grades { font-size: 0.78rem; color: var(--muted); }
+.extras { border-top: 1px solid var(--line); padding-top: 0.5rem; }
+.extras a { display: block; padding: 0.3rem 0.5rem; color: var(--muted); font-size: 0.88rem; text-decoration: none; }
+.extras a:hover { color: var(--ink); }
+
+.climb main { display: grid; gap: clamp(2.5rem, 6vw, 4rem); min-width: 0; max-width: 65ch; font-size: 1.0625rem; overflow-wrap: break-word; }
+.intro { display: grid; gap: 0.8rem; justify-items: start; }
+.intro h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 4rem); font-weight: 700; letter-spacing: -0.03em; }
+.question { color: var(--amber); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); font-weight: 700; line-height: 1.25; }
+.intro-lede { font-size: 1.15rem; }
+.climb .note { font-size: 1rem; }
+
+.level, .extra { display: grid; gap: 1.1rem; scroll-margin-top: 1rem; }
+.level { border-top: 1px solid var(--line-strong); padding-top: 1.5rem; }
+.level-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; }
+.level-n { font-size: clamp(3.2rem, 2rem + 4vw, 4.5rem); font-weight: 700; line-height: 0.9; color: var(--amber); font-variant-numeric: tabular-nums; }
+.level h2, .extra h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); font-weight: 700; }
+.predict { display: grid; gap: 0.8rem; justify-items: start; border-color: var(--line-strong); }
+.predict-q { font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+.level-body { display: grid; gap: 1.5rem; }
+.level-body:focus { outline: none; } /* focused by script after "I have my answer" */
+.story { display: grid; gap: 1rem; font-size: 1.125rem; line-height: 1.65; }
+
+.ref { font-size: 0.75rem; line-height: 0; margin-left: 1px; }
+.ref a { color: var(--amber); text-decoration: none; padding: 0.2em 0.1em; scroll-margin-top: 5rem; }
+.ref a:target { background: var(--amber); color: var(--amber-ink); border-radius: 3px; }
+.aside { color: var(--muted); font-size: 1rem; }
+.ref a:hover { text-decoration: underline; }
+
+.facts { margin: 0; border-block: 1px solid var(--line); }
+.facts div { padding: 0.9rem 0; }
+.facts div + div { border-top: 1px solid var(--line); }
+.facts dt, .where h3, .caution h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0.3rem 0 0; font-size: 1.0625rem; }
+.caution { border-left: 2px dashed var(--line-strong); padding-left: 1rem; color: var(--muted); font-size: 1rem; }
+.caution h3 { margin-bottom: 0.3rem; }
+
+.where { display: grid; gap: 0.5rem; }
+.where li { border-top: 1px solid var(--line); }
+.where a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; min-height: 48px; padding: 0.55rem 0.5rem; text-decoration: none; font-size: 1rem; }
+.where a:hover { background: var(--surface); }
+.grade-n, .state { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+.where .is-open a { border: 1.5px solid var(--amber); border-radius: var(--r-s); background: rgba(255, 178, 36, 0.08); font-weight: 700; }
+.where .is-open .state { color: var(--amber-ink); background: var(--amber); border-radius: 999px; padding: 0.15rem 0.7rem; }
+.next { justify-self: start; }
+
+.timeline li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; }
+.when { font-weight: 700; font-size: 1rem; color: var(--amber); text-align: right; font-variant-numeric: tabular-nums; }
+.timeline li > div { position: relative; border-left: 2px solid var(--line-strong); padding: 0 0 1.5rem 1.25rem; font-size: 1rem; }
+.timeline li > div::before { content: ""; position: absolute; left: -6px; top: 0.45rem; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
+.region { display: inline-block; padding: 0 0.45rem; margin-left: 0.3rem; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
+.in-level { display: inline-block; padding: 0.2rem 0; color: var(--muted); font-size: 0.85rem; }
+
+.myths { display: grid; gap: 0.75rem; }
+.myths li { display: grid; gap: 0.5rem; justify-items: start; font-size: 1rem; }
+.myths h3 { font-size: 1.15rem; }
+.tag-false { border-color: var(--red); color: var(--red); }
+.questions { display: grid; gap: 0.8rem; list-style: square; padding-left: 1.25rem; }
+.sources { display: grid; gap: 0.8rem; list-style: decimal; padding-left: 2.2rem; font-size: 1rem; }
+.sources li { scroll-margin-top: 5rem; }
+.sources li:target { background: var(--surface-2); border-radius: 4px; }
+.sources a { color: var(--ink); text-decoration-color: var(--muted); }
+.sources a.back { color: var(--muted); font-size: 0.85rem; white-space: nowrap; padding: 0.2rem 0.3rem; }
+.kind { display: inline-block; padding: 0 0.45rem; margin-right: 0.2rem; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--muted); font-size: 0.75rem; }
+
+/* Narrow screens: the climb lies down as a slim bar that stays at the top. */
+@media (max-width: 760px) {
+  .climb { display: block; padding-top: 0; }
+  .rail { top: 0; z-index: 2; max-height: none; overflow: visible; background: var(--bg); border-bottom: 1px solid var(--line);
+    margin: 0 calc(-1 * clamp(1rem, 3vw, 2.5rem)) 1.5rem; padding: 4px 8px; }
+  .rail .panel-title, .extras { display: none; }
+  .marks { flex-direction: row; }
+  .marks li { flex: 1; }
+  .marks li + li::after { left: -12px; top: 50%; bottom: auto; width: 24px; height: 8px; margin-top: -4px;
+    background: repeating-linear-gradient(to right, var(--line-strong) 0 2px, transparent 2px 9px); }
+  .marks a { justify-content: center; min-height: 46px; padding: 0; }
+  .rail-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .level, .extra { scroll-margin-top: 4rem; }
+  .level-head { gap: 0.75rem; }
+  .predict .btn { width: 100%; }
+  .where a { grid-template-columns: minmax(0, 1fr) auto; }
+  .where .q { grid-column: 1 / -1; grid-row: 2; }
+  .where .state { grid-column: 2; grid-row: 1; }
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .when { position: relative; text-align: left; border-left: 2px solid var(--line-strong); padding-left: 1.25rem; }
+  .when::before { content: ""; position: absolute; left: -6px; top: 0.45rem; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
+  .timeline li > div::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
