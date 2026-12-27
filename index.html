@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relearn Why: guess first, then find out why</title>
+<meta name="description" content="Science and maths lessons that start with a question you can bet on. Predict, watch, test it yourself, practise. Free.">
+<meta property="og:title" content="Relearn Why">
+<meta property="og:description" content="Guess first. Then find out why. Free science and maths lessons that start with a question you can bet on.">
+<meta property="og:image" content="poster.jpg">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="wordmark" href="./" aria-current="page">Relearn Why</a>
+</header>
+
+<main class="home">
+
+  <section class="hero">
+    <p class="eyebrow">Science and maths, relearned</p>
+    <h1>Guess first. Then find out <em>why</em>.</h1>
+    <p class="lede">Every lesson starts with a question you can bet on. Then you watch what happens, test it yourself, and practise until you can use it. Free for everyone.</p>
+  </section>
+
+  <article class="panel bet" aria-labelledby="bet-title">
+    <svg class="bet-art" viewBox="0 0 440 320" role="img" aria-label="A 7 kilogram bowling ball and a 58 gram tennis ball held at the same height, two metres above the floor.">
+      <line x1="40" y1="296" x2="400" y2="296" stroke="#9AA3B8" stroke-width="2"/>
+      <path d="M62 150 V296 M54 150 H70 M54 296 H70" stroke="#9AA3B8" stroke-width="2" fill="none"/>
+      <text x="78" y="230" fill="#9AA3B8" font-size="17">2 m</text>
+      <path d="M190 154 V290 M318 154 V290" stroke="#FFB224" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+      <circle cx="190" cy="100" r="50" fill="#5AB0FF"/>
+      <circle cx="172" cy="84" r="5.5" fill="#101522"/><circle cx="190" cy="73" r="5.5" fill="#101522"/><circle cx="208" cy="84" r="5.5" fill="#101522"/>
+      <circle cx="318" cy="134" r="16" fill="#D8F25A"/>
+      <path d="M312 120 Q322 134 312 148" stroke="#101522" stroke-width="2" fill="none"/>
+      <text x="190" y="34" fill="#F3EFE4" font-size="22" font-weight="700" text-anchor="middle">7 kg</text>
+      <text x="318" y="100" fill="#F3EFE4" font-size="22" font-weight="700" text-anchor="middle">58 g</text>
+    </svg>
+    <div class="bet-body">
+      <p class="eyebrow">The first full lesson</p>
+      <h2 id="bet-title">Do heavy things fall faster?</h2>
+      <p class="bet-q">A bowling ball and a tennis ball are dropped together from two metres. Which lands first?</p>
+      <p class="note">Grade 5 science. About 20 minutes, in five steps: predict, watch, test it, practise, build.</p>
+      <div class="bet-go">
+        <a class="btn btn-primary btn-big" id="go" href="falling.html#predict">Make your prediction</a>
+        <p class="note" id="go-note" role="status"></p>
+      </div>
+    </div>
+  </article>
+
+  <section class="more">
+    <article class="panel">
+      <p class="eyebrow">Short questions</p>
+      <h2>Forty seconds, one surprise</h2>
+      <p class="lede">Short videos that each ask one question and show the answer, drawn in code from the real numbers. New ones go out every day.</p>
+      <a class="btn" href="https://www.youtube.com/@relearnwhy/shorts" target="_blank" rel="noopener">Watch on YouTube</a>
+    </article>
+    <article class="panel">
+      <p class="eyebrow">Coming</p>
+      <h2>More lessons are being built</h2>
+      <p class="lede">The plan covers science and maths from grade 1 to grade 12. Each lesson appears here when it is finished and checked, not before.</p>
+    </article>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>Pictures are drawn in code. The voice in the videos is AI-generated.</p>
+  <a href="privacy.html">Privacy</a>
+  <a href="https://www.youtube.com/@relearnwhy" target="_blank" rel="noopener">YouTube</a>
+</footer>
+
+<script src="state.js"></script>
+<script>
+/* If this browser has already started the lesson, the button picks up where they left off. */
+(function () {
+  var NAMES = { predict: "Predict", watch: "Watch", lab: "Test it", practice: "Practise", build: "Build" };
+  var steps = Relearn.STEPS, at = 0;
+  while (at < steps.length - 1 && Relearn.done(steps[at])) at++;
+  if (at === 0) return;
+  var go = document.getElementById("go"), finished = Relearn.done("practice");
+  go.href = "falling.html#" + steps[at];
+  go.textContent = finished ? "Open the lesson again" : "Continue the lesson";
+  document.getElementById("go-note").textContent = finished ? "You passed this lesson." : "You are on step " + (at + 1) + " of 5: " + NAMES[steps[at]] + ".";
+})();
+</script>
+</body>
+</html>
