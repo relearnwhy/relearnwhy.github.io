@@ -1,0 +1,1 @@
+var e={youtube:`https://www.youtube.com/@relearnwhy`,lesson:`/falling.html`,story:`/stories/falling/`};export{e as t};
